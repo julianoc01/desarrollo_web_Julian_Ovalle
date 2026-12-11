@@ -1,0 +1,37 @@
+ 
+<div id="listaAvistamientos" th:fragment="avis-box(avis)">
+        
+            <article>
+                <h3 th:text="${avis['ave']}" ></h3>
+                <p th:text="${avis['nombre']}"></p>
+                <p th:text="${avis['dia']}"></p>
+                <p th:text="${avis['mail']}"></p>
+                <p th:text="${avis['comuna']}"></p>
+                <img
+                    th:src="@{${avis['image_filename']}}"
+                    alt="Placeholder Image"
+                    width="150"
+                    th:onclick="'openModal(this)'"
+                    class="conf-image"
+                     />
+                <button  type="button" class="mostrarFormulario"> Marcar como eliminado</button>
+                <form class="formularioEliminacion" 
+                      hidden 
+                      th:action="@{/admin/elim-regis}"
+                      method="post">
+                    <h1>ingrese el motivo de la eliminacion</h1>
+                    <input type="text" id="motivo" name="motivo" >
+                     <p class="mensajeError" hidden>
+                       El largo del motivo debe ser mayor a 5 y menor a 200 caracteres
+                    </p>
+                    <input type="hidden" name="idAvis" th:value="${avis['id']}">
+
+                 <div>
+                  <button type="submit" id="envio" > Eliminar</button>
+                </div>
+                   
+                </form>
+        
+            </article>
+        
+</div>

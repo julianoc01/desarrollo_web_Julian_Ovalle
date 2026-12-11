@@ -1,0 +1,9 @@
+<div id="listaAvistamientos" th:fragment="avis-box(avis)">
+        
+            <article>
+                <p th:text="${avis['id']}" ></p>
+                <p th:text="${avis['fecha']}"></p>
+                <p th:text="${avis['motivo']}"></p>
+            </article>
+        
+</div>

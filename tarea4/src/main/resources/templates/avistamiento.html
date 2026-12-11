@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/tarea4.css}" />
+    <title>Avistamientos de aves</title>
+</head>
+
+<body>
+
+    <h1>Avistamientos de aves</h1>
+
+    <a th:href="@{/login}">
+        <button type="button">iniciar sesion</button>
+    </a>
+     <a th:href="@{/register}">
+        <button type="button">Registrarse</button>
+    </a>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="contenido-principal">
+
+        <!-- FORMULARIO A LA IZQUIERDA -->
+        
+
+        <!-- AVISTAMIENTOS A LA DERECHA -->
+        <div class="avistamientos-container">
+
+            <div class="avis-search-bar">
+                <input
+                    class="search-input"
+                    id="search-input"
+                    type="text"
+                    placeholder="Buscar avistamientos..."
+                />
+            </div>
+
+            <div id="search-list" hidden></div>
+            <div id="mensaje-error" hidden>  <p> no hay coincidencias</p></div>
+
+            <h2>Avistamientos registrados</h2>
+
+            <div id="listaAvistamientos">
+
+                <div th:each="avis : ${data}">
+                    <div th:replace="~{fragments/avistamiento_box :: avis-box(${avis})}">
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script th:src="@{/js/search-bar.js}"></script>
+    <script th:src="@{/js/ave.js}"></script>
+
+</body>
+</html>

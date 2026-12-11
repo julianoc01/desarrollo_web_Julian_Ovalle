@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    
+    <link rel="stylesheet" th:href="@{/css/tarea4.css}" />
+    <title>Registro</title>
+</head>
+
+<body>
+<form id="formAvistamiento"
+                  th:action="@{/register}"
+                  method="post">
+    <div>
+        <label for="nombre"> Ingrese su nombre:</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez">
+    </div>
+    <div>
+        <label for="telefono"> Ingrese su numero de telefono:</label>
+        <input id = "telefono"  name="telefono" placeholder="12345678">
+    </div>
+    <div>
+        <label for="mail"> Ingrese su mail:</label>
+        <input id="mail" name="mail" placeholder="ejemplo@correo.com">
+    </div>
+    <div>
+        <label for="region"> Ingrese su región:</label>
+
+        <select id="region" name="region">
+           <option value="">Seleccione una region</option>
+        </select>
+    </div>
+    <div>
+        <label for="comuna">Ingrese su comuna</label>
+        <select name="comuna" id="comuna" >
+            <option value="">Seleccione una comuna</option>
+        </select>
+    </div>
+    <div>
+        <label for="fecha">Ingrese su fecha de ingreso</label>
+        <input type="datetime-local" id="fecha" name="fecha">
+    </div>
+    <div>
+        <label for="contrasena"> Ingrese su contraseña:</label>
+        <input type="password" id="contrasena" name="contrasena">
+    </div>
+    <div>
+        <label for="contraseña2"> Verifique su contraseña:</label>
+        <input type="password" id="contrasena2" name="contrasena2">
+    </div>
+    <div>
+        <button type="submit" id="envio" > Registrarse</button>
+    </div>
+
+</form>
+    <a th:href="@{/}">
+        <button type="button">Volver al inicio</button>
+    </a>
+<!--<script src="register.js"></script>-->
+<script th:src="@{/js/registroform.js}"></script>
+</body>
+</html>
