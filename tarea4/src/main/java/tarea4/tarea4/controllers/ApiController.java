@@ -3,7 +3,7 @@ package tarea4.tarea4.controllers;
 
 import org.springframework.web.bind.annotation.RestController;
 
-import tarea4.tarea4.models.Avistamientos;
+import tarea4.tarea4.models.Avistamiento;
 
 import tarea4.tarea4.services.ApiService;
 import java.util.List;
@@ -22,9 +22,16 @@ public class ApiController {
     }
 
     @GetMapping("/get-avis/{title_substring}")
-    public Map<String, List<Avistamientos>> getConfessionEndpoint(@PathVariable("title_substring") String titleSubstring) {
-        List<Avistamientos> avistamientos = apiService.getAvistamientos(titleSubstring);
+    public Map<String, List<Map<String, String>>> getConfessionEndpoint(@PathVariable("title_substring") String titleSubstring) {
+         List<Map<String, String>> avistamientos = apiService.getAvistamientos(titleSubstring);
         return Map.of("data", avistamientos); // Encapsula la lista en un mapa con clave "data"
+    }
+
+
+    @GetMapping("/api/estadisticas-registros")
+    public Map<String, Long> getEstadisticasRegistros() {
+        
+        return apiService.getEstadisticasRegistros();
     }
 
    

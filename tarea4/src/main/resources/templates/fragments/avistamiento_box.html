@@ -5,8 +5,15 @@
                 <h3 th:text="${avis['ave']}" ></h3>
                 <p th:text="${avis['nombre']}"></p>
                 <p th:text="${avis['dia']}"></p>
-                <p th:text="${avis['ave']}"></p>
-                <p th:text="${avis['comuna']}"></p>
+                <p th:text="${avis['descripcion']}"></p>
+                <p th:text="${avis['lugar']}"></p>
+                <img
+                    th:src="@{${avis['image_filename']}}"
+                    alt="Placeholder Image"
+                    width="150"
+                    th:onclick="'openModal(this)'"
+                    class="conf-image"
+                     />
         
             </article>
         

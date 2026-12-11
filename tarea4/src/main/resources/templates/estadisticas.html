@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/tarea4.css}" />
+    <title>Avistamientos de aves</title>
+</head>
+
+<body>
+
+    <h1>Estadisticas de los registros</h1>
+
+    
+     <a th:href="@{/}">
+        <button type="button">Volver al inicio</button>
+    </a>
+    <div style="width: 500px; max-width: 100%;">
+        <canvas id="graficoRegistros"></canvas>
+    </div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script th:src="@{/js/estadisticas.js}"></script>
+</body>
+</html>

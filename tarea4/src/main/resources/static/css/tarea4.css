@@ -68,6 +68,11 @@ body > a {
     text-decoration: none;
 }
 
+.logout-form {
+    width: 180px;
+    margin: 0 auto 30px;
+}
+
 /* ========================================
    CONTENEDOR PRINCIPAL
 ======================================== */

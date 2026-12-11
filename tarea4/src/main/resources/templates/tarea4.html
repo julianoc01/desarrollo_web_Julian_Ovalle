@@ -10,9 +10,20 @@
 
     <h1>Avistamientos de aves</h1>
 
-    <a th:href="@{/}">
-        <button type="button">Volver al inicio</button>
+    <a th:href="@{/admin/admin-registros}">
+        <button type="button">modo administrador</button>
     </a>
+   
+     <a th:href="@{/admin/mensajes-log}">
+        <button type="button">log</button>
+    </a>
+
+    <a th:href="@{/estadisticas-registros2}">
+        <button type="button">Ver estadisticas</button>
+    </a>
+    <form class="logout-form" th:action="@{/logout}" method="post">
+    <button type="submit" >Salir</button>
+    </form>
 
     <!-- CONTENEDOR PRINCIPAL -->
     <div class="contenido-principal">
@@ -24,7 +35,8 @@
 
             <form id="formAvistamiento"
                   th:action="@{/post-avis}"
-                  method="post">
+                  method="post"
+                  enctype="multipart/form-data">
 
                 <div>
                     <label for="nombre">Nombre del voluntario</label>
@@ -38,12 +50,22 @@
 
                 <div>
                     <label for="ave">Ave avistada</label>
-                    <input id="ave" name="ave">
+                    <select id="ave" name="ave">
+                    <option value="">Seleccione un ave</option>
+            </select>
                 </div>
 
                 <div>
-                    <label for="comuna">Comuna</label>
-                    <input id="comuna" name="comuna">
+                    <label for="lugar">Lugar</label>
+                    <input id="lugar" name="lugar">
+                </div>
+                 <div>
+                    <label for="descripcion">descripcion</label>
+                    <input id="descripcion" name="descripcion">
+                </div>
+                <div>
+                    <label for="foto"> Foto o video del encuentro</label>
+                    <input type="file" id="foto" name="foto">
                 </div>
 
                 <div>
@@ -87,6 +109,7 @@
     </div>
 
     <script th:src="@{/js/search-bar.js}"></script>
+    <script th:src="@{/js/ave.js}"></script>
 
 </body>
 </html>
